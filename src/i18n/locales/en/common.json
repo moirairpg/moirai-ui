@@ -21,6 +21,7 @@
     "removeCharacter": "Remove this character from the adventure?",
     "leaveAdventure": "Leave this adventure?"
   },
+  "inactive": "Inactive",
   "access": {
     "title": "Access",
     "usernamePlaceholder": "Username",

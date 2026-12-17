@@ -159,6 +159,7 @@
     "sending": "Convidando...",
     "invited": "Convidados: ",
     "notFound": "Estes usuários não existem: ",
+    "deactivated": "Estas contas estão desativadas e não podem ser convidadas: ",
     "errors": {
       "failed": "Falha ao enviar os convites."
     }

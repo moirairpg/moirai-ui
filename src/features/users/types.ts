@@ -30,7 +30,6 @@ export type SearchUsersParams = {
 
 export type UpdateUserInput = {
   role: UserRole;
-  isActive: boolean;
   bio: string | null;
   displayName: string;
 };

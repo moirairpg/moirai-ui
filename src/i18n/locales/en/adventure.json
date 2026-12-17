@@ -159,6 +159,7 @@
     "sending": "Inviting...",
     "invited": "Invited: ",
     "notFound": "These users don't exist: ",
+    "deactivated": "These accounts are deactivated and can't be invited: ",
     "errors": {
       "failed": "Failed to send invitations."
     }

@@ -17,6 +17,7 @@ import { useSystemNotificationsWebSocket } from '../../notifications/hooks/useSy
 import { useAiModels } from '../hooks/useAiModels';
 import { ConfirmDialog } from '../../../shared/components/ConfirmDialog';
 import { AssetMembersSection } from '../../../shared/components/AssetMembersSection';
+import { InactiveBadge } from '../../../shared/components/InactiveBadge';
 import { changesRoster } from '../../notifications/constants';
 import { InvitePlayersField } from './InvitePlayersField';
 
@@ -990,6 +991,7 @@ export default function AdventureFormPage({ mode }: AdventureFormPageProps) {
                             {member.characterClass ? labelOf(member.characterClass) : t('card.noClass', { ns: 'collection' })}
                           </span>
                           <p className="truncate text-xs text-muted-foreground">{member.playerDisplayName}</p>
+                          {!member.isPlayerActive && <InactiveBadge />}
                         </div>
                       </a>
                       {canManage && (

@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import type { AssetMemberDraft, PermissionLevel } from '../types/permissions';
+import { InactiveBadge } from './InactiveBadge';
 
 type AssetMemberRowProps = {
   member: AssetMemberDraft;
@@ -21,6 +22,8 @@ function AssetMemberRow({ member, isPublic, readOnly, onLevelChange, onRemove }:
         {member.displayName}
         <span className="block truncate text-xs text-muted-foreground">@{member.username}</span>
       </span>
+
+      {member.isActive === false && <InactiveBadge />}
 
       {hasNoEffect && (
         <span className="text-xs text-muted-foreground">{t('access.readHasNoEffect')}</span>

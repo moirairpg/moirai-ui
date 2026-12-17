@@ -4,14 +4,15 @@ export const SESSION_RENEWED_EVENT = 'session-renewed';
 
 const HTTP_UNAUTHORIZED = 401;
 const SESSION_RENEWED_HEADER = 'X-Session-Renewed';
+const ACCOUNT_DEACTIVATED_HEADER = 'X-Account-Deactivated';
 const CLIENT_HEADER = 'X-Moirai-Client';
 const CLIENT_NAME = 'moirai-ui';
 const SAFE_METHODS = ['GET', 'HEAD', 'OPTIONS'];
 const DOT_SEGMENTS = ['.', '..'];
 const DOT_SEGMENT_PATTERN = /(^|\/)(\.|%2e){1,2}(\/|$)/i;
 
-const endSession = () => {
-  window.dispatchEvent(new CustomEvent(SESSION_ENDED_EVENT));
+const endSession = (isDeactivated) => {
+  window.dispatchEvent(new CustomEvent(SESSION_ENDED_EVENT, { detail: { isDeactivated } }));
 };
 
 export const notifyError = (message) => {
@@ -73,7 +74,7 @@ const apiFetch = async (url, options = {}) => {
     }
 
     if (res.status === HTTP_UNAUTHORIZED) {
-      endSession();
+      endSession(res.headers.has(ACCOUNT_DEACTIVATED_HEADER));
       return res;
     }
 

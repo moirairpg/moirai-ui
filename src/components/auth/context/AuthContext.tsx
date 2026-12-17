@@ -4,6 +4,11 @@ import type { AuthContextValue, AuthProviderProps, AuthUser } from '../types';
 
 const SIGN_IN_AUTHORIZE_PATH = '/api/auth/signin/authorize';
 const SIGN_UP_AUTHORIZE_PATH = '/api/auth/signup/authorize';
+const NOTICE_PARAM = 'notice';
+const DEACTIVATED_NOTICE = 'account-deactivated';
+
+const wasSentBackAsDeactivated = () =>
+  new URLSearchParams(window.location.search).get(NOTICE_PARAM) === DEACTIVATED_NOTICE;
 
 const AuthContext = createContext<AuthContextValue | null>(null);
 
@@ -16,6 +21,7 @@ export function useAuth(): AuthContextValue {
 export function AuthProvider({ children }: AuthProviderProps) {
   const [user, setUser] = useState<AuthUser | null>(null);
   const [isLoading, setIsLoading] = useState(true);
+  const [isDeactivated, setIsDeactivated] = useState(wasSentBackAsDeactivated);
 
   useEffect(() => {
     api.auth.user()
@@ -26,7 +32,12 @@ export function AuthProvider({ children }: AuthProviderProps) {
   }, []);
 
   useEffect(() => {
-    const handleSessionEnded = () => setUser(null);
+    const handleSessionEnded = (event: Event) => {
+      const { detail } = event as CustomEvent<{ isDeactivated: boolean }>;
+
+      setUser(null);
+      if (detail.isDeactivated) setIsDeactivated(true);
+    };
 
     window.addEventListener(SESSION_ENDED_EVENT, handleSessionEnded);
     return () => window.removeEventListener(SESSION_ENDED_EVENT, handleSessionEnded);
@@ -46,8 +57,8 @@ export function AuthProvider({ children }: AuthProviderProps) {
   }, []);
 
   const value = useMemo<AuthContextValue>(
-    () => ({ user, isLoading, signInWithDiscord, signUpWithDiscord, logout }),
-    [isLoading, signInWithDiscord, signUpWithDiscord, logout, user],
+    () => ({ user, isLoading, isDeactivated, signInWithDiscord, signUpWithDiscord, logout }),
+    [isDeactivated, isLoading, signInWithDiscord, signUpWithDiscord, logout, user],
   );
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;

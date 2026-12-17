@@ -45,7 +45,10 @@ const useWebSocketProviderState = (): StompContextType => {
       brokerURL: buildWebSocketUrl(),
       reconnectDelay: 3000,
       onConnect: () => setIsConnected(true),
-      onWebSocketClose: () => setIsConnected(false),
+      onWebSocketClose: () => {
+        setIsConnected(false);
+        api.auth.user().catch(() => {});
+      },
       onStompError: (frame) => {
         console.error('STOMP error:', frame);
         api.auth.user().catch(() => {});

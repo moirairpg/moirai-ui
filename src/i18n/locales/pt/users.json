@@ -21,6 +21,7 @@
     "displayName": "Nome de exibição",
     "discordUsername": "Nome de usuário do Discord",
     "savedExceptUsername": "As outras alterações foram salvas, mas o nome de usuário não foi alterado.",
+    "savedExceptStatus": "Algumas alterações foram salvas, mas a situação não foi alterada.",
     "role": "Papel",
     "status": "Situação",
     "bio": "Biografia",

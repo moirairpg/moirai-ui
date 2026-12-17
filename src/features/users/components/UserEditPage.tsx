@@ -6,6 +6,7 @@ import { notifySuccess } from '../../../utils/api';
 import { useGetUser } from '../hooks/useGetUser';
 import { useUpdateUser } from '../hooks/useUpdateUser';
 import { useUpdateUsername } from '../hooks/useUpdateUsername';
+import { useUpdateUsersActiveState } from '../hooks/useUpdateUsersActiveState';
 import type { UserRole } from '../types';
 
 const MAX_BIO_LENGTH = 2000;
@@ -38,6 +39,7 @@ export function UserEditPage() {
   const { data, isLoading, isError } = useGetUser(username);
   const { mutate: updateUser, isLoading: isSaving } = useUpdateUser();
   const { mutate: updateUsername, isLoading: isRenaming } = useUpdateUsername();
+  const { mutate: updateUsersActiveState, isLoading: isSavingActiveState } = useUpdateUsersActiveState();
 
   const [newUsername, setNewUsername] = useState('');
   const [displayName, setDisplayName] = useState('');
@@ -73,26 +75,37 @@ export function UserEditPage() {
   const isUserChanged =
     displayName !== savedFields.displayName
     || role !== savedFields.role
-    || isActive !== savedFields.isActive
     || bio !== savedFields.bio;
 
+  const isActiveStateChanged = isActive !== savedFields.isActive;
   const isUsernameChanged = newUsername !== savedFields.username;
-  const canSave = (isUserChanged || isUsernameChanged) && !isSaving && !isRenaming;
+  const isAnyChanged = isUserChanged || isActiveStateChanged || isUsernameChanged;
+  const canSave = isAnyChanged && !isSaving && !isSavingActiveState && !isRenaming;
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
 
     if (isUserChanged) {
-      const updated = await updateUser(data.username, { role, isActive, bio, displayName });
+      const updated = await updateUser(data.username, { role, bio, displayName });
       if (!updated) return;
 
-      setSavedFields((current) => ({ ...current, displayName, role, isActive, bio }));
+      setSavedFields((current) => ({ ...current, displayName, role, bio }));
+    }
+
+    if (isActiveStateChanged) {
+      const updated = await updateUsersActiveState({ usernames: [data.username], isActive });
+      if (!updated) {
+        if (isUserChanged) notifySuccess(t('edit.savedExceptStatus'));
+        return;
+      }
+
+      setSavedFields((current) => ({ ...current, isActive }));
     }
 
     if (isUsernameChanged) {
       const renamed = await updateUsername(data.username, { username: newUsername });
       if (!renamed) {
-        if (isUserChanged) notifySuccess(t('edit.savedExceptUsername'));
+        if (isUserChanged || isActiveStateChanged) notifySuccess(t('edit.savedExceptUsername'));
         return;
       }
 

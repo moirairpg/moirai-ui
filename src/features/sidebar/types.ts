@@ -52,6 +52,7 @@ export type AdventureMembershipSummary = {
   playerId: string;
   playerUsername: string;
   playerDisplayName: string;
+  isPlayerActive: boolean;
   name: string;
   characterClass: string | null;
   imageUrl: string | null;

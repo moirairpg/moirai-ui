@@ -12,7 +12,7 @@ function DiscordIcon() {
 }
 
 export default function DiscordLoginScreen() {
-  const { signInWithDiscord, signUpWithDiscord, isLoading } = useAuth();
+  const { signInWithDiscord, signUpWithDiscord, isLoading, isDeactivated } = useAuth();
   const { t } = useTranslation('auth');
 
   useRedirectNotice();
@@ -24,6 +24,14 @@ export default function DiscordLoginScreen() {
       footerText={t('login.footer')}
     >
       <div className="space-y-4">
+        {isDeactivated && (
+          <p
+            role="alert"
+            className="rounded-md border border-destructive/50 bg-destructive/10 px-4 py-3 text-center text-sm text-foreground"
+          >
+            {t('login.deactivated')}
+          </p>
+        )}
         <button
           onClick={signInWithDiscord}
           disabled={isLoading}
