@@ -15,7 +15,7 @@ import { speakerKey, useSpeakerColors } from '../hooks/useSpeakerColors';
 import { useAuth } from '../../../components/auth/context/AuthContext';
 import { useTheme } from '../../../contexts/ThemeContext';
 import type { AdventureMessageUpdate, DiceRollSummary } from '../hooks/useAdventureWebSocket';
-import type { AdventureMessage } from '../types';
+import type { AdventureMessage, AuthorStatus } from '../types';
 import type { CommandDefinition, ParsedCommand } from '../commands/types';
 
 type AdventurePageProps = {
@@ -153,6 +153,16 @@ export default function AdventurePage({ adventureId }: AdventurePageProps) {
   const getSpeakerColor = (message: AdventureMessage) => speakerColors[speakerKey(message)];
 
   const myMembership = roster.find((m) => m.playerUsername === user?.username);
+
+  const getAuthorStatus = (message: AdventureMessage): AuthorStatus | undefined => {
+    if (message.role !== 'user' || !message.authorId) return undefined;
+
+    const author = roster.find((m) => m.playerId === message.authorId);
+
+    if (!author) return 'notPlaying';
+
+    return author.isPlayerActive ? undefined : 'inactive';
+  };
 
   const reversedMessages = messages.slice().reverse();
   const lastPlayerMessage = reversedMessages.find((m) => m.role === 'user');
@@ -493,6 +503,7 @@ export default function AdventurePage({ adventureId }: AdventurePageProps) {
         messages={messages}
         currentUserId={user?.publicId}
         getSpeakerColor={getSpeakerColor}
+        getAuthorStatus={getAuthorStatus}
         isGenerating={isGenerating}
         hasMore={hasMore}
         isFetchingMore={isFetchingMore}

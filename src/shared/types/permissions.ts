@@ -7,6 +7,13 @@ export type AssetMember = {
   username: string;
   displayName: string;
   level: PermissionLevel;
+  isActive: boolean;
+};
+
+export type UpdateAssetPermissionsResult = {
+  members: AssetMember[];
+  notFound: string[];
+  deactivated: string[];
 };
 
 export type AssetMemberDraft = {
@@ -14,4 +21,5 @@ export type AssetMemberDraft = {
   username: string;
   displayName?: string;
   level: PermissionLevel;
+  isActive?: boolean;
 };

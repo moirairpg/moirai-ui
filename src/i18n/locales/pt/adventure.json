@@ -98,6 +98,7 @@
     "send": "Enviar",
     "loading": "Carregando...",
     "playing": "Jogando",
+    "authorNotPlaying": "fora do jogo",
     "noAccess": {
       "title": "Você não tem acesso a esta aventura",
       "description": "Você pode ter sido removido ou não tem mais permissão para visualizá-la."
@@ -159,6 +160,7 @@
     "sending": "Convidando...",
     "invited": "Convidados: ",
     "notFound": "Estes usuários não existem: ",
+    "deactivated": "Estas contas estão desativadas e não podem ser convidadas: ",
     "errors": {
       "failed": "Falha ao enviar os convites."
     }

@@ -11,6 +11,7 @@ export function InvitePlayersField({ adventureId }: InvitePlayersFieldProps) {
   const [text, setText] = useState('');
   const [invited, setInvited] = useState<string[]>([]);
   const [notFound, setNotFound] = useState<string[]>([]);
+  const [deactivated, setDeactivated] = useState<string[]>([]);
   const [error, setError] = useState('');
   const [submitting, setSubmitting] = useState(false);
 
@@ -19,6 +20,7 @@ export function InvitePlayersField({ adventureId }: InvitePlayersFieldProps) {
     setText('');
     setInvited([]);
     setNotFound([]);
+    setDeactivated([]);
     setError('');
   }, [adventureId]);
 
@@ -29,6 +31,7 @@ export function InvitePlayersField({ adventureId }: InvitePlayersFieldProps) {
     setSubmitting(true);
     setError('');
     setNotFound([]);
+    setDeactivated([]);
 
     try {
       const res = await api.adventure.invite(adventureId, usernames, { silent: true });
@@ -36,6 +39,7 @@ export function InvitePlayersField({ adventureId }: InvitePlayersFieldProps) {
       const data = await res.json();
       setInvited(data.invited ?? []);
       setNotFound(data.notFound ?? []);
+      setDeactivated(data.deactivated ?? []);
       setChips([]);
       setText('');
     } catch (e) {
@@ -61,6 +65,10 @@ export function InvitePlayersField({ adventureId }: InvitePlayersFieldProps) {
 
       {notFound.length > 0 && (
         <p className="text-sm text-destructive">{t('invite.notFound')}{notFound.join(', ')}</p>
+      )}
+
+      {deactivated.length > 0 && (
+        <p className="text-sm text-destructive">{t('invite.deactivated')}{deactivated.join(', ')}</p>
       )}
 
       {invited.length > 0 && (

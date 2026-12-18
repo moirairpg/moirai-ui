@@ -21,6 +21,7 @@
     "displayName": "Display name",
     "discordUsername": "Discord username",
     "savedExceptUsername": "The other changes were saved, but the username was not changed.",
+    "savedExceptStatus": "Some changes were saved, but the status was not changed.",
     "role": "Role",
     "status": "Status",
     "bio": "Bio",

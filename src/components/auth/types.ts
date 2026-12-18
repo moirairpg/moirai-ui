@@ -15,6 +15,7 @@ export type AuthUser = {
 export type AuthContextValue = {
   user: AuthUser | null;
   isLoading: boolean;
+  isDeactivated: boolean;
   signInWithDiscord: () => Promise<void>;
   signUpWithDiscord: () => Promise<void>;
   logout: (redirectPath?: string) => Promise<void>;

@@ -2,13 +2,14 @@ import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { AdventureMessageBlock } from './AdventureMessageBlock';
 import { GameNotification } from '../../notifications';
-import type { AdventureMessage } from '../types';
+import type { AdventureMessage, AuthorStatus } from '../types';
 
 type AdventureMessagesPaneProps = {
   adventureId: string;
   messages: AdventureMessage[];
   currentUserId?: string;
   getSpeakerColor?: (message: AdventureMessage) => string | undefined;
+  getAuthorStatus?: (message: AdventureMessage) => AuthorStatus | undefined;
   isGenerating: boolean;
   hasMore: boolean;
   isFetchingMore: boolean;
@@ -24,6 +25,7 @@ export function AdventureMessagesPane({
   messages,
   currentUserId,
   getSpeakerColor,
+  getAuthorStatus,
   isGenerating,
   hasMore,
   isFetchingMore,
@@ -96,6 +98,7 @@ export function AdventureMessagesPane({
               message={message}
               currentUserId={currentUserId}
               nameColor={getSpeakerColor?.(message)}
+              authorStatus={getAuthorStatus?.(message)}
               isEditing={editingMessageId === message.id}
               onContextMenu={(e) => onContextMenu?.(e, message)}
               onEditConfirm={(newContent) => onEditConfirm?.(message.id, newContent)}

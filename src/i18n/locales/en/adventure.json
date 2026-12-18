@@ -98,6 +98,7 @@
     "send": "Send",
     "loading": "Loading...",
     "playing": "Playing",
+    "authorNotPlaying": "not playing",
     "noAccess": {
       "title": "You don't have access to this adventure",
       "description": "You may have been removed, or you no longer have permission to view it."
@@ -159,6 +160,7 @@
     "sending": "Inviting...",
     "invited": "Invited: ",
     "notFound": "These users don't exist: ",
+    "deactivated": "These accounts are deactivated and can't be invited: ",
     "errors": {
       "failed": "Failed to send invitations."
     }
