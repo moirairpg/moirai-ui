@@ -72,6 +72,8 @@ export default function WorldFormPage({ mode }: WorldFormPageProps) {
     members,
     isLoading: membersLoading,
     error: membersError,
+    notFound: membersNotFound,
+    deactivated: membersDeactivated,
     hasUnsavedChanges: hasMemberChanges,
     addMember,
     changeLevel,
@@ -488,6 +490,8 @@ export default function WorldFormPage({ mode }: WorldFormPageProps) {
                   readOnly={readOnly}
                   isLoading={membersLoading}
                   error={membersError}
+                  notFound={membersNotFound}
+                  deactivated={membersDeactivated}
                   onAdd={addMember}
                   onLevelChange={changeLevel}
                   onRemove={removeMember}

@@ -30,6 +30,8 @@
     "readHasNoEffect": "Este item é público, então o acesso de leitura não muda nada.",
     "levels": { "read": "Leitura", "write": "Escrita", "owner": "Dono" },
     "actions": { "add": "Adicionar", "remove": "Remover" },
+    "notFound": "Estes usuários não existem: ",
+    "deactivated": "Estas contas estão desativadas e não podem receber acesso: ",
     "errors": { "saveFailed": "Não foi possível salvar as alterações de acesso." }
   },
   "imagePrompt": {

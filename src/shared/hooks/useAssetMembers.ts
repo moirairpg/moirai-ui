@@ -1,6 +1,11 @@
 import { useCallback, useEffect, useState } from 'react';
 import { api, extractApiError } from '../../utils/api';
-import type { AssetMemberDraft, ManagedAssetKind, PermissionLevel } from '../types/permissions';
+import type {
+  AssetMemberDraft,
+  ManagedAssetKind,
+  PermissionLevel,
+  UpdateAssetPermissionsResult,
+} from '../types/permissions';
 
 const signatureOf = (members: AssetMemberDraft[]) =>
   members
@@ -14,6 +19,8 @@ export function useAssetMembers(assetKind: ManagedAssetKind, assetId: string | u
   const [isLoading, setIsLoading] = useState(false);
   const [isSaving, setIsSaving] = useState(false);
   const [error, setError] = useState('');
+  const [notFound, setNotFound] = useState<string[]>([]);
+  const [deactivated, setDeactivated] = useState<string[]>([]);
 
   const refresh = useCallback(async () => {
     if (!assetId || !enabled) return;
@@ -69,6 +76,8 @@ export function useAssetMembers(assetKind: ManagedAssetKind, assetId: string | u
   const save = async (visibility: string) => {
     if (!assetId) return false;
     setError('');
+    setNotFound([]);
+    setDeactivated([]);
     setIsSaving(true);
 
     const payload = members
@@ -83,10 +92,12 @@ export function useAssetMembers(assetKind: ManagedAssetKind, assetId: string | u
         return false;
       }
 
-      const saved: AssetMemberDraft[] = await res.json();
+      const saved: UpdateAssetPermissionsResult = await res.json();
 
-      setSavedMembers(saved);
-      setMembers(saved);
+      setSavedMembers(saved.members);
+      setMembers(saved.members);
+      setNotFound(saved.notFound);
+      setDeactivated(saved.deactivated);
 
       return true;
     } finally {
@@ -94,5 +105,17 @@ export function useAssetMembers(assetKind: ManagedAssetKind, assetId: string | u
     }
   };
 
-  return { members, isLoading, isSaving, error, hasUnsavedChanges, addMember, changeLevel, removeMember, save };
+  return {
+    members,
+    isLoading,
+    isSaving,
+    error,
+    notFound,
+    deactivated,
+    hasUnsavedChanges,
+    addMember,
+    changeLevel,
+    removeMember,
+    save,
+  };
 }

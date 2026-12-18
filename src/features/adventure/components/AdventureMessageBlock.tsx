@@ -1,13 +1,17 @@
 import { useEffect, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import ReactMarkdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
 import remarkBreaks from 'remark-breaks';
-import type { AdventureMessage } from '../types';
+import { InactiveBadge } from '../../../shared/components/InactiveBadge';
+import { StatusBadge } from '../../../shared/components/StatusBadge';
+import type { AdventureMessage, AuthorStatus } from '../types';
 
 type AdventureMessageBlockProps = {
   message: AdventureMessage;
   currentUserId?: string;
   nameColor?: string;
+  authorStatus?: AuthorStatus;
   isEditing?: boolean;
   onContextMenu?: (e: React.MouseEvent) => void;
   onEditConfirm?: (newContent: string) => void;
@@ -18,11 +22,13 @@ export function AdventureMessageBlock({
   message,
   currentUserId,
   nameColor,
+  authorStatus,
   isEditing = false,
   onContextMenu,
   onEditConfirm,
   onEditCancel,
 }: AdventureMessageBlockProps) {
+  const { t } = useTranslation('adventure');
   const [editValue, setEditValue] = useState(message.content);
 
   useEffect(() => {
@@ -89,7 +95,10 @@ export function AdventureMessageBlock({
       className="py-1 text-sm leading-relaxed rounded px-1 -mx-1 hover:bg-muted/50 transition-colors"
       onContextMenu={onContextMenu}
     >
-      <span className="font-mono font-medium" style={{ color: nameColor }}>{prefix} ›</span>
+      <span className="font-mono font-medium" style={{ color: nameColor }}>{prefix}</span>
+      {authorStatus === 'inactive' && <span className="ml-1.5"><InactiveBadge /></span>}
+      {authorStatus === 'notPlaying' && <span className="ml-1.5"><StatusBadge label={t('page.authorNotPlaying')} /></span>}
+      <span className="font-mono font-medium" style={{ color: nameColor }}>{' ›'}</span>
       <span className="ml-2 [overflow-wrap:anywhere] [&>span+span]:mt-2 [&>span+span]:block">
         <ReactMarkdown
           remarkPlugins={[remarkGfm, remarkBreaks]}

@@ -10,6 +10,12 @@ export type AssetMember = {
   isActive: boolean;
 };
 
+export type UpdateAssetPermissionsResult = {
+  members: AssetMember[];
+  notFound: string[];
+  deactivated: string[];
+};
+
 export type AssetMemberDraft = {
   userId: string | null;
   username: string;

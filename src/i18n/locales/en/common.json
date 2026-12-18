@@ -30,6 +30,8 @@
     "readHasNoEffect": "This asset is public, so read access changes nothing.",
     "levels": { "read": "Read", "write": "Write", "owner": "Owner" },
     "actions": { "add": "Add", "remove": "Remove" },
+    "notFound": "These users don't exist: ",
+    "deactivated": "These accounts are deactivated and can't be given access: ",
     "errors": { "saveFailed": "Access changes could not be saved." }
   },
   "imagePrompt": {

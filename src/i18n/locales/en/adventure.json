@@ -98,6 +98,7 @@
     "send": "Send",
     "loading": "Loading...",
     "playing": "Playing",
+    "authorNotPlaying": "not playing",
     "noAccess": {
       "title": "You don't have access to this adventure",
       "description": "You may have been removed, or you no longer have permission to view it."

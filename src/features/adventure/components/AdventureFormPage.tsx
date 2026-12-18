@@ -211,6 +211,8 @@ export default function AdventureFormPage({ mode }: AdventureFormPageProps) {
     members,
     isLoading: membersLoading,
     error: membersError,
+    notFound: membersNotFound,
+    deactivated: membersDeactivated,
     hasUnsavedChanges: hasMemberChanges,
     addMember,
     changeLevel,
@@ -986,12 +988,14 @@ export default function AdventureFormPage({ mode }: AdventureFormPageProps) {
                           )}
                         </div>
                         <div className="flex flex-col gap-1 p-3">
-                          <p className="truncate text-sm font-semibold text-foreground">{member.name}</p>
+                          <div className="flex h-5 min-w-0 items-center gap-2">
+                            <p className="truncate text-sm font-semibold text-foreground">{member.name}</p>
+                            {!member.isPlayerActive && <InactiveBadge />}
+                          </div>
                           <span className="inline-flex w-fit items-center rounded-full bg-muted px-2 py-0.5 text-xs font-medium text-muted-foreground">
                             {member.characterClass ? labelOf(member.characterClass) : t('card.noClass', { ns: 'collection' })}
                           </span>
                           <p className="truncate text-xs text-muted-foreground">{member.playerDisplayName}</p>
-                          {!member.isPlayerActive && <InactiveBadge />}
                         </div>
                       </a>
                       {canManage && (
@@ -1033,6 +1037,8 @@ export default function AdventureFormPage({ mode }: AdventureFormPageProps) {
                   readOnly={readOnly}
                   isLoading={membersLoading}
                   error={membersError}
+                  notFound={membersNotFound}
+                  deactivated={membersDeactivated}
                   onAdd={addMember}
                   onLevelChange={changeLevel}
                   onRemove={removeMember}

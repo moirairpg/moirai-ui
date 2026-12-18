@@ -61,6 +61,8 @@ type AssetMembersSectionProps = {
   readOnly: boolean;
   isLoading: boolean;
   error: string;
+  notFound: string[];
+  deactivated: string[];
   onAdd: (username: string, level: PermissionLevel) => void;
   onLevelChange: (username: string, level: PermissionLevel) => void;
   onRemove: (username: string) => void;
@@ -72,6 +74,8 @@ export function AssetMembersSection({
   readOnly,
   isLoading,
   error,
+  notFound,
+  deactivated,
   onAdd,
   onLevelChange,
   onRemove,
@@ -122,6 +126,14 @@ export function AssetMembersSection({
       )}
 
       {error && <p className="text-sm text-destructive">{error}</p>}
+
+      {notFound.length > 0 && (
+        <p className="text-sm text-destructive">{t('access.notFound')}{notFound.join(', ')}</p>
+      )}
+
+      {deactivated.length > 0 && (
+        <p className="text-sm text-destructive">{t('access.deactivated')}{deactivated.join(', ')}</p>
+      )}
 
       {isLoading && members.length === 0 && (
         <p className="text-sm text-muted-foreground">{t('access.loading')}</p>
