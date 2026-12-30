@@ -14,6 +14,8 @@ jobs:
     permissions:
       contents: read
       packages: write
+    env:
+      IMAGE: ${{ vars.DOCKER_REPO_ADDR }}/${{ vars.DOCKER_REPO }}/${{ vars.DOCKER_IMAGE_NAME }}
     steps:
 
       - name: Checkout branch
@@ -30,20 +32,25 @@ jobs:
         run: yarn lint
       - name: Build
         run: yarn build
-      - name: Resolve image tag
-        run: echo "IMAGE_TAG=${{ vars.DOCKER_REPO_ADDR }}/${{ vars.DOCKER_REPO }}/${{ vars.DOCKER_IMAGE_NAME }}:bleeding-edge" >> $GITHUB_ENV
-      - name: Test container build image
-        if: github.ref != 'refs/heads/develop'
-        run: docker build -t ${{ env.IMAGE_TAG }} .
+      - name: Resolve version
+        run: echo "APP_VERSION=$(node -p "require('./package.json').version")" >> $GITHUB_ENV
+      - name: Build image
+        run: docker build -t "${IMAGE}:${APP_VERSION}" .
       - name: Login to GitHub Container Registry
-        if: github.ref == 'refs/heads/develop'
         uses: docker/login-action@v4.8.0
         with:
           registry: ${{ vars.DOCKER_REPO_ADDR }}
           username: ${{ github.actor }}
           password: ${{ secrets.GITHUB_TOKEN }}
-      - name: Build and push image to GitHub Container Registry
+      - name: Push image
+        run: docker push "${IMAGE}:${APP_VERSION}"
+      - name: Update latest
+        if: github.ref == 'refs/heads/main'
+        run: |
+          docker tag "${IMAGE}:${APP_VERSION}" "${IMAGE}:latest"
+          docker push "${IMAGE}:latest"
+      - name: Update snapshot
         if: github.ref == 'refs/heads/develop'
         run: |
-          docker build -t ${{ env.IMAGE_TAG }} .
-          docker push ${{ env.IMAGE_TAG }}
+          docker tag "${IMAGE}:${APP_VERSION}" "${IMAGE}:snapshot"
+          docker push "${IMAGE}:snapshot"
