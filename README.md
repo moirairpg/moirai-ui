@@ -44,9 +44,21 @@ All requests to `/api` and `/ws` are proxied to the Story Engine, so the browser
 Other scripts: `yarn typecheck` (TypeScript), `yarn lint` and `yarn lint:fix` (ESLint).
 
 ### With Docker
-1. Clone the repo
-2. Build the image with `docker build -t moirai-ui .`
-3. Run it with `docker run -p 80:80 moirai-ui`
+Run the published image with `docker run -p 80:80 ghcr.io/moirairpg/moirai-ui:latest`. The tag chooses the version:
+- `latest` — the newest stable release
+- `snapshot` — the newest development version, built from `develop`
+- `X.X.X` — a specific release
+
+Docker doesn't update `latest` and `snapshot` by itself. To get the newest image, run `docker pull ghcr.io/moirairpg/moirai-ui:latest`, or the same with `snapshot`.
+
+To run your own changes with Docker, build the UI first and copy it into an image:
+
+```bash
+yarn install
+yarn build
+docker build -t moirai-ui:local .
+docker run -p 80:80 moirai-ui:local
+```
 
 The image serves the static build with nginx on port 80. It does not route `/api` and `/ws` itself: whatever sits in front of it must send those paths to the Story Engine on the same host.
 
